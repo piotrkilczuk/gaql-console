@@ -22,7 +22,6 @@ class GAQLClient:
         )
         self._client = ads_client.GoogleAdsClient(
             credentials=_credentials,
-            developer_token=_context.developer_token,
             login_customer_id=_context.login_customer_id,
             version=ads_types.API_VERSION,
         )
@@ -41,11 +40,3 @@ class GAQLClient:
         for response in streaming_response_iterator:
             for result in response.results:
                 yield response.field_mask, result
-
-
-def client(_context: context.GAQLContext) -> ads_client.GoogleAdsClient:
-    return ads_client.GoogleAdsClient(
-        credentials=None,
-        developer_token=_context.developer_token,
-        version=API_VERSION,
-    )
